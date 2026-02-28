@@ -65,27 +65,45 @@ Not just lazy code generation -- it's a decision refinement engine. Skeletons ar
 
 ## Usage
 
-### Prerequisites
+### Install
 
 ```bash
-pip install anthropic hypothesis mypy
-```
-
-### Set your API key
-
-```bash
+pip install -e .
 export ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-### Run the notebooks
+### Use as a library
 
-- **`lazy_synthesis_poc.ipynb`** -- Core POC: decorator, synthesis engine, verification gates, three demos (zakat, fibonacci, pipeline)
-- **`executed_poc.ipynb`** -- Same as above with saved execution outputs for reference
-- **`preview_choose_poc.ipynb`** -- Preview/choose variant: generates N layout variants, user picks one, drills deeper, only the final chosen path materializes as a complete app
+```python
+from lazy_code_synthesis import lazy_synth
+from hypothesis import given, settings
+from hypothesis.strategies import floats
+
+def my_contract(fn):
+    @given(x=floats(min_value=0, max_value=100, allow_nan=False))
+    @settings(max_examples=50)
+    def test(x):
+        assert fn(x) >= 0
+    test()
+
+@lazy_synth(contract=my_contract)
+def my_function(x: float) -> float:
+    """Double the input."""
+    raise NotImplementedError
+
+result = my_function(5.0)  # triggers synthesis
+```
+
+### Run the example notebooks
 
 ```bash
-jupyter notebook
+pip install -e ".[notebooks]"
+jupyter notebook examples/
 ```
+
+- **`examples/lazy_synthesis_poc.ipynb`** -- Core POC: decorator, synthesis engine, verification gates, three demos (zakat, fibonacci, pipeline)
+- **`examples/executed_poc.ipynb`** -- Same as above with saved execution outputs for reference
+- **`examples/preview_choose_poc.ipynb`** -- Preview/choose variant: generates N layout variants, user picks one, drills deeper, only the final chosen path materializes as a complete app
 
 ## Status
 

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lazy-code-synthesis"
+version = "0.1.0"
+description = "Skeletons are cheap previews. Only the chosen path materializes."
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40",
+    "hypothesis>=6.0",
+    "mypy>=1.0",
+]
+
+[project.optional-dependencies]
+notebooks = [
+    "jupyter",
+    "ipywidgets",
+]
