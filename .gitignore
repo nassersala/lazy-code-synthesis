@@ -1,1 +1,10 @@
-executed_poc.ipynb
+__pycache__/
+*.pyc
+.mypy_cache/
+.hypothesis/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.env
+*.key
